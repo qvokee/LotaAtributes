@@ -21,12 +21,15 @@ public class WeaponCategories {
     private static final Set<String> HEAVY_WEAPONS = new HashSet<>();
     private static final Set<String> BLADES = new HashSet<>();
     private static final Set<String> KATANAS = new HashSet<>();
+    private static final Set<String> DUAL_KATANAS = new HashSet<>();
     private static final Set<String> MAGICAL_ITEMS = new HashSet<>();
     private static final Set<String> THROWING = new HashSet<>();
     
     static {
         initializeHeavyWeapons();
         initializeBlades();
+        initializeKatanas();
+        initializeDualKatanas();
         // Initialize others if needed, currently empty by default
         loadConfig();
     }
@@ -85,6 +88,7 @@ public class WeaponCategories {
                 WeaponConfig defaultConfig = new WeaponConfig();
                 defaultConfig.heavy_weapons.addAll(HEAVY_WEAPONS);
                 defaultConfig.blades.addAll(BLADES);
+                defaultConfig.katanas.addAll(KATANAS);
                 // Others are empty by default
                 
                 try (Writer writer = Files.newBufferedWriter(configPath)) {
@@ -208,10 +212,6 @@ public class WeaponCategories {
         
         // Mowzie's Mobs
         HEAVY_WEAPONS.add("mowziesmobs:wrought_axe");
-        
-        // Samurai Dynasty
-        HEAVY_WEAPONS.add("samurai_dynasty:tetsubo");
-        HEAVY_WEAPONS.add("samurai_dynasty:tetsubo_netherite");
         
         // Simply Swords
         HEAVY_WEAPONS.add("simplyswords:iron_claymore");
@@ -347,12 +347,35 @@ public class WeaponCategories {
         // Graveyard
         BLADES.add("graveyard:bone_dagger");
         
-        // Samurai Dynasty
-        BLADES.add("samurai_dynasty:sai");
-        BLADES.add("samurai_dynasty:sai_netherite");
-        
         // Legendary Monsters
         BLADES.add("legendary_monsters:sharp_sai");
+    }
+
+    private static void initializeKatanas() {
+        KATANAS.add("lota:diamondkatana");
+        KATANAS.add("lota:diamondlongkatana");
+        KATANAS.add("lota:dualdiamondkatana");
+        KATANAS.add("lota:dualironkatana");
+        KATANAS.add("lota:longkatanadiamond");
+        KATANAS.add("lota:goldenlongkatana");
+        KATANAS.add("lota:goldenheavykatana");
+        KATANAS.add("lota:netheriteheavykatana");
+        KATANAS.add("lota:bloodkatana");
+        KATANAS.add("lota:dualgoldenkatana");
+        KATANAS.add("lota:netheritekatana");
+        KATANAS.add("lota:goldkatana");
+        KATANAS.add("lota:dualnetheritekatana");
+        KATANAS.add("lota:ironlongkatana");
+        KATANAS.add("lota:ironheavykatana");
+        KATANAS.add("lota:netheritelongkatana");
+        KATANAS.add("lota:ironkatana");
+    }
+
+    private static void initializeDualKatanas() {
+        DUAL_KATANAS.add("lota:dualdiamondkatana");
+        DUAL_KATANAS.add("lota:dualironkatana");
+        DUAL_KATANAS.add("lota:dualgoldenkatana");
+        DUAL_KATANAS.add("lota:dualnetheritekatana");
     }
     
     /**
@@ -386,5 +409,12 @@ public class WeaponCategories {
     private static String getItemId(ItemStack stack) {
         ResourceLocation location = ForgeRegistries.ITEMS.getKey(stack.getItem());
         return location != null ? location.toString() : "";
+    }
+
+    public static boolean isDualKatana(ItemStack stack) {
+        if (stack.isEmpty()) {
+            return false;
+        }
+        return DUAL_KATANAS.contains(getItemId(stack));
     }
 }

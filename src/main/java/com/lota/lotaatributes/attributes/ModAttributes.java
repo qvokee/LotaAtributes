@@ -18,52 +18,32 @@ public class ModAttributes {
 
     public static final RegistryObject<Attribute> HEAVY_WEAPONS_DAMAGE = ATTRIBUTES.register(
             "heavy_weapons_damage",
-            () -> new RangedAttribute(
-                    "attribute.name.lotaatributes.heavy_weapons_damage",
-                    1.0,  // default value
-                    -100.0,  // min value
-                    1024.0 // max value
-            ).setSyncable(true)
+            () -> createDamageAttribute("heavy_weapons_damage")
     );
 
     public static final RegistryObject<Attribute> BLADES_DAMAGE = ATTRIBUTES.register(
             "blades_damage",
-            () -> new RangedAttribute(
-                    "attribute.name.lotaatributes.blades_damage",
-                    1.0,  // default value
-                    -100.0,  // min value
-                    1024.0 // max value
-            ).setSyncable(true)
+            () -> createDamageAttribute("blades_damage")
     );
 
     public static final RegistryObject<Attribute> KATANAS_DAMAGE = ATTRIBUTES.register(
             "katanas_damage",
-            () -> new RangedAttribute(
-                    "attribute.name.lotaatributes.katanas_damage",
-                    1.0,
-                    -100.0,
-                    1024.0
-            ).setSyncable(true)
+            () -> createDamageAttribute("katanas_damage")
     );
 
     public static final RegistryObject<Attribute> MAGICAL_ITEMS_DAMAGE = ATTRIBUTES.register(
             "magical_items_damage",
-            () -> new RangedAttribute(
-                    "attribute.name.lotaatributes.magical_items_damage",
-                    1.0,
-                    -100.0,
-                    1024.0
-            ).setSyncable(true)
+            () -> createDamageAttribute("magical_items_damage")
     );
 
     public static final RegistryObject<Attribute> THROWING_DAMAGE = ATTRIBUTES.register(
             "throwing_damage",
-            () -> new RangedAttribute(
-                    "attribute.name.lotaatributes.throwing_damage",
-                    1.0,
-                    -100.0,
-                    1024.0
-            ).setSyncable(true)
+            () -> createDamageAttribute("throwing_damage")
+    );
+
+    public static final RegistryObject<Attribute> DUAL_KATANA_DAMAGE = ATTRIBUTES.register(
+            "dual_katana_damage",
+            () -> createDamageAttribute("dual_katana_damage")
     );
 
     /**
@@ -77,6 +57,11 @@ public class ModAttributes {
      * Uses diminishing returns formula: evasionChance = (evasion * 0.05) / (1 + evasion * 0.05) * 0.8
      */
     public static final RegistryObject<Attribute> EVASION = create("evasion", 100d);
+
+    private static Attribute createDamageAttribute(String name) {
+        String descriptionId = "attribute.name.lotaatributes.%s".formatted(name);
+        return new RangedAttribute(descriptionId, 0d, -100d, 1024d).setSyncable(true);
+    }
 
     private static RegistryObject<Attribute> create(String name, double maxValue) {
         String descriptionId = "attribute.name.lotaatributes.%s".formatted(name);
